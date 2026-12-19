@@ -2080,7 +2080,7 @@ function whUi(k,v){WH().ui[k]=v;save();go()}
 function whSel(k,v){whp[k]=v;if(k=='g'){whp.sec='';whp.sid=''}if(k=='sec')whp.sid='';go()}
 function whFill(){const s=db.students.find(x=>x.id==whp.sid);if(!s)return alert('اختر التلميذ أولاً');const F=whCur();F.sid=s.id;F.nm=s.n;F.by=String(s.by||'');F.last=db.grades[s.g]||'';let a=0;for(const d in db.att)if((db.att[d]||{})[s.id]=='a')a++;F.abs=a?String(a):'';save();go()}
 function whPdf(){pdfOut(`<style>${WH_CSS}</style>`+whSheet(whCur(),0))}
-function whWord(){const F=whCur();dl(new Blob(['\ufeff<html xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl"><head><meta charset="utf-8"><style>@page{size:A4;margin:10mm}'+WH_CSS+'</style></head><body>'+whSheet(F,0)+'<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script></body></html>'],{type:'application/msword'}),'واقع حال - '+(F.nm||'استمارة')+'.doc')}
+function whWord(){const F=whCur();dl(new Blob(['\ufeff<html xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl"><head><meta charset="utf-8"><style>@page{size:A4;margin:10mm}'+WH_CSS+'</style></head><body>'+whSheet(F,0)+'</body></html>'],{type:'application/msword'}),'واقع حال - '+(F.nm||'استمارة')+'.doc')}
 V.wh=()=>{const W=WH(),F=whCur(),u=W.ui,S=whp.g===''?[]:db.students.filter(s=>s.g==whp.g&&(!whp.sec||s.sec==whp.sec)),sc=whp.g===''?[]:secs(+whp.g);
  return `<style>${WH_CSS}</style><h2>📄 واقع حال تلميذ</h2>
 <div class="bar np"><select aria-label="الاستمارة" onchange="whPick(this.value)">${W.list.map((x,i)=>`<option value="${x.id}"${x.id==F.id?' selected':''}>${i+1}. ${E(x.nm||'استمارة جديدة')}</option>`).join('')}</select><button type="button" class="b" onclick="whAdd()">＋ استمارة جديدة</button><button type="button" onclick="whDup()">⧉ نسخ</button><button type="button" class="d" onclick="whDel()">🗑 حذف</button><button type="button" class="b" onclick="whPdf()">🖨 PDF / طباعة</button><button type="button" onclick="whWord()">📝 Word</button></div>
@@ -10244,4 +10244,4 @@ const oe=window.endPv;if(oe)window.endPv=function(){document.body.classList.remo
 addEventListener('beforeprint',()=>{if(document.body.classList.contains('pp'))fitAll()});
 window.fpCfg=cfg;window.fpRefit=fitAll;
 })();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script></body></html>
