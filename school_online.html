@@ -10266,4 +10266,29 @@ const lo=document.createElement('button');lo.type='button';lo.className='np';lo.
 lo.style.cssText='position:fixed;top:6px;left:6px;z-index:99998;padding:5px 10px;border:0;border-radius:14px;background:#b91c1c;color:#fff;font:12px Tahoma,Arial;display:none';
 lo.onclick=()=>{try{auLogout()}catch(e){location.reload()}};
 setInterval(()=>{if(!lo.isConnected&&document.body)document.body.appendChild(lo);lo.style.display=cu()?'':'none';hideSave()},1000);
+})()</script><script>(function(){
+const M=t=>{try{auMsg(t)}catch(e){alert(t)}};
+/* 1) المزامنة لا تُسقط الحسابات: إن جاءت بيانات الخادم بلا حسابات نُبقي حسابات الجهاز */
+const take0=sbTake;
+sbTake=function(r){
+ const k={u:db.users,o:db.auOn,r:db.auRk,a:db.actH};
+ const out=take0.apply(this,arguments);
+ try{if(k.o&&k.u&&k.u.length&&(!db.auOn||!db.users||!db.users.length)){
+   db.users=k.u;db.auOn=k.o;if(k.r!==undefined)db.auRk=k.r;if(k.a&&!db.actH)db.actH=k.a;save()}}catch(e){}
+ return out};
+/* 2) زر للمدير: رفع بيانات هذا الجهاز (مع الحسابات) إلى الخادم وإحلالها محل ما فيه */
+window.sbForce=async function(){
+ let me=null;try{me=auUser()}catch(e){}
+ if(!auOn()||!me||me.role!='mgr'){M('🚫 للمدير فقط');return}
+ if(!confirm('رفع بيانات هذا الجهاز (مع حسابات المعلمين) إلى الخادم واستبدال ما فيه؟'))return;
+ const act=lsGet('school_sbact')||EN(prompt('كود تفعيل المدرسة على الخادم:')||'').trim(),code=EN(me.code||'').trim().toLowerCase();
+ if(!act||!code)return;
+ try{M('جارٍ الرفع…');const a={p_act:act,p_code:code},r=await sbRpc('school_pull',a);
+  sbScopes();save();const v=await sbRpc('school_push',{...a,p_data:db,p_ver:r.ver});
+  lsSet('school_sbact',act);lsSet('school_sbver',v);lsSet('school_sbh',sbHash());lsSet('school_sbbase',JSON.stringify(db.sc));
+  M('✓ تم رفع البيانات والحسابات إلى الخادم')}catch(e){M('تعذّر الرفع: '+e.message)}};
+const b=document.createElement('button');b.type='button';b.className='np';b.textContent='⬆';b.title='رفع بياناتي إلى الخادم';
+b.style.cssText='position:fixed;bottom:136px;inset-inline-start:12px;z-index:99997;width:48px;height:48px;border-radius:50%;border:0;font-size:22px;background:#175a86;color:#fff;display:none';
+b.onclick=window.sbForce;
+setInterval(()=>{if(!b.isConnected&&document.body)document.body.appendChild(b);let m=false;try{const u=auUser();m=auOn()&&!!u&&u.role=='mgr'}catch(e){}b.style.display=m?'':'none'},1000);
 })()</script></body></html>
