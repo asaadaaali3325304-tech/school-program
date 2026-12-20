@@ -10244,4 +10244,6 @@ const oe=window.endPv;if(oe)window.endPv=function(){document.body.classList.remo
 addEventListener('beforeprint',()=>{if(document.body.classList.contains('pp'))fitAll()});
 window.fpCfg=cfg;window.fpRefit=fitAll;
 })();
-</script><script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script></body></html>
+</script><script>(function(){if(!('serviceWorker' in navigator)||location.protocol.indexOf('http')!=0)return;
+function t(m,c){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:2147483647;background:'+c+';color:#fff;padding:8px 14px;border-radius:20px;font:13px Tahoma,Arial;direction:rtl;box-shadow:0 2px 10px #0006';(document.body||document.documentElement).appendChild(d);setTimeout(function(){d.remove()},4000)}
+navigator.serviceWorker.register('/sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){return caches.match('/school_online.html').then(function(r){return r||caches.match('/')})}).then(function(r){if(sessionStorage.getItem('swmsg'))return;sessionStorage.setItem('swmsg',1);t(r?'\u2713 جاهز للعمل بدون إنترنت':'... جارٍ تجهيز العمل بدون إنترنت',r?'#0f766e':'#b45309')}).catch(function(e){t('تعذّر تفعيل العمل بدون إنترنت','#b91c1c')})})()</script></body></html>
